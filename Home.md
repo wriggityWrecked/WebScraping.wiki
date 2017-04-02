@@ -27,7 +27,7 @@ and that's about it. The method slackTools.postMessage is fairly simple and prov
 
 ## RaspberryPi
 
-I chose to use a [RaspberryPi](https://www.raspberrypi.org/) for a few reasons, but mainly because I've always wanted to play with one. The setup with their [NOOBS](https://www.raspberrypi.org/downloads/noobs/) was surprisingly effortless and fairly quick. Once that completed then then usual enable ssh / disable default user / linux sysadmin work came into play, but I needed to do the following for library support:
+I chose to use a [RaspberryPi](https://www.raspberrypi.org/) for a few reasons (low cost, small form factor, useful for future hardware projects) but mainly because I've always wanted to play with one. The setup with their [NOOBS](https://www.raspberrypi.org/downloads/noobs/) was surprisingly effortless and fairly quick. Once that completed then then usual enable ssh / disable default user / linux sysadmin work came into play, but I needed to do the following for library support:
 
 ```bash
 sudo apt-get install vim libxml2-dev libxslt-dev python3-dev python-dev python-lxml libffi-dev libssl-dev
