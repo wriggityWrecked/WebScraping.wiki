@@ -1,8 +1,10 @@
 # Overview
 
-This is a simple project aimed at implementing an automated webscraper using Python and Linux. The main parts of the problem are:
+This is a simple project aimed at implementing an automated webscraper using Python and Linux. The problem I wanted to solve was scraping near real-time inventory of product and sending alerts when new product was added. After searching around it seemed that this could be done relatively simple in Python and after a simple test script I started down the rabbit hole....
 
-1. Define a set of "interesting" web scraping spiders
+The main parts of the problem are:
+
+1. Define a set of "interesting" web scraping spiders to harvest site inventory and store locally
 2. Compare datasets between scrapes
 3. Use an alert mechanism to publish new, compared data
 4. Setup on a dedicated linux box
