@@ -13,7 +13,14 @@ The main utilization is the  [Scrapy](https://scrapy.org/) library, where each s
 The compareInventories modules contains many custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and maps are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
 
 ### Item 3:
-I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels. After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. 
+I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels. After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. I was surprised at how easy it was to go through their process, which is:
+
+* login to slack / create account, usual setup (duh)
+* create a slack team
+* create a slack app (bot -  https://api.slack.com/slack-apps) specific to this team
+* get your app token and don't be stupid (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
+
+and that's about it. The method slackTooms.postMessage is fairly simple and provided a convenient test fixture. 
 
 ### Item 4:
 I chose to use a [RaspberryPi](https://www.raspberrypi.org/) for a few reasons, but mainly because I've always wanted to play with one. The setup with their [NOOBS](https://www.raspberrypi.org/downloads/noobs/) was surprisingly effortless and fairly quick. Once that completed then then usual enable ssh / disable default user / linux sysadmin work came into play, but I needed to do the following for library support:
@@ -32,6 +39,9 @@ sudo pip install pyopenssl --upgrade
 sudo pip install cryptography
 
 sudo pip install pyasn1 --upgrade
+
+sudo pip install slackclient
+
 ```
 
 ### Item 5:
