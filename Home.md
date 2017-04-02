@@ -1,3 +1,5 @@
+# Overview
+
 This is a simple project aimed at implementing an automated webscraper using Python and Linux. The main parts of the problem are:
 
 1. Define a set of "interesting" web scraping spiders
@@ -6,13 +8,14 @@ This is a simple project aimed at implementing an automated webscraper using Pyt
 4. Setup on a dedicated linux box
 5. Run spiders periodically
 
-### Item 1:
+## Scrapy and Spiders
+
 The main utilization is the  [Scrapy](https://scrapy.org/) library, where each site is implemented as a spider. Since many of the same routines are used, as the sites scraped are similar, a scraper object was defined which encapsulates much of the desired behavior previously copy + pasted from various scripts. Given that the Scrapy spider API provides an easy mechanism to save scraped data to a JSON file, this seemed like the no brainer solution to scrape and save. 
 
-### Item 2: 
+## Data handling
 The compareInventories modules contains many custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and maps are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
 
-### Item 3:
+## Slack and bots
 I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels. After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. I was surprised at how easy it was to go through their process, which is:
 
 * login to slack / create account, usual setup (duh)
@@ -20,9 +23,10 @@ I originally thought using email could be fun, but then I wanted an easy way to 
 * create a slack app (bot -  https://api.slack.com/slack-apps) specific to this team
 * get your app token and don't be stupid (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
 
-and that's about it. The method slackTooms.postMessage is fairly simple and provided a convenient test fixture. 
+and that's about it. The method slackTools.postMessage is fairly simple and provided a convenient test fixture. 
 
-### Item 4:
+## RaspberryPi
+
 I chose to use a [RaspberryPi](https://www.raspberrypi.org/) for a few reasons, but mainly because I've always wanted to play with one. The setup with their [NOOBS](https://www.raspberrypi.org/downloads/noobs/) was surprisingly effortless and fairly quick. Once that completed then then usual enable ssh / disable default user / linux sysadmin work came into play, but I needed to do the following for library support:
 
 ```bash
@@ -44,6 +48,6 @@ sudo pip install slackclient
 
 ```
 
-### Item 5:
+## Chron jobs?
 
 WIP. I've never worked with chron before and I need fairly irregular scheduling....
