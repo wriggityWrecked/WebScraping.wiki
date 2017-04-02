@@ -7,9 +7,15 @@ This is a simple project aimed at implementing an automated webscraper using Pyt
 5. Run spiders periodically
 
 ## **Item 1**:
-The main utilization is the  [Scrapy](https://scrapy.org/) library, where each site is implemented as a spider. Since many of the same routines are used, as the sites scraped are similar, a scraper object was defined which encapsulates much of the desired behavior previously copy + pasted from various scripts. 
+The main utilization is the  [Scrapy](https://scrapy.org/) library, where each site is implemented as a spider. Since many of the same routines are used, as the sites scraped are similar, a scraper object was defined which encapsulates much of the desired behavior previously copy + pasted from various scripts. Given that the Scrapy spider API provides an easy mechanism to save scraped data to a JSON file, this seemed like the no brainer solution to scrape and save. 
 
-##**Item 4**:
+## Item 2: 
+The compareInventories modules contains many custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and maps are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
+
+## **Item 4**:
+I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels. After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. 
+
+## **Item 4**:
 I chose to use a [RaspberryPi](https://www.raspberrypi.org/) for a few reasons, but mainly because I've always wanted to play with one. The setup with their [NOOBS](https://www.raspberrypi.org/downloads/noobs/) was surprisingly effortless and fairly quick. Once that completed then then usual enable ssh / disable default user / linux sysadmin work came into play, but I needed to do the following for library support:
 
 ```bash
@@ -27,3 +33,7 @@ sudo pip install cryptography
 
 sudo pip install pyasn1 --upgrade
 ```
+
+## **Item 5**:
+
+WIP. I've never worked with chron before and I need fairly irregular scheduling....
