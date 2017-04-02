@@ -46,6 +46,8 @@ sudo pip install pyasn1 --upgrade
 
 sudo pip install slackclient
 
+sudo pip install pyasn1-modules --upgrade
+
 ```
 
 ## Chron jobs?
