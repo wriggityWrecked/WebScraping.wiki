@@ -57,3 +57,5 @@ sudo pip install pyasn1-modules --upgrade
 ## Chron jobs?
 
 WIP. I've never worked with chron before and I need fairly irregular scheduling....
+
+It could be possible to use [Scrapyd](https://doc.scrapy.org/en/latest/topics/deploy.html#topics-deploy), but I do need to learn chron so there's that answer. 
