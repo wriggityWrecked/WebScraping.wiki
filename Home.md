@@ -33,11 +33,11 @@ and that's about it. The method slackTools.postMessage is fairly simple and prov
 
 One caveat that I found: their API didn't seem to like multiple instances of a SlackClient, where the destructions of one client would cause a WebSocketConnectionClosedException to be thrown. My workaround, for a slack bot receiver that I want to run for a long period of time, was:
 
-			except WebSocketConnectionClosedException:
-				exc_type, exc_value, exc_tb = sys.exc_info()
-				print 'Caught ' + str( traceback.format_exception( exc_type, exc_value, exc_tb ) )
-				#try to re-connect
-				sc.rtm_connect() 
+	except WebSocketConnectionClosedException:
+		exc_type, exc_value, exc_tb = sys.exc_info()
+		print 'Caught ' + str( traceback.format_exception( exc_type, exc_value, exc_tb ) )
+		#try to re-connect
+		sc.rtm_connect() 
 
 
 
