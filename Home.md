@@ -74,6 +74,3 @@ sudo pip install pyasn1-modules --upgrade
 WIP. I've never worked with chron before and I need fairly irregular scheduling....
 
 It could be possible to use [Scrapyd](https://doc.scrapy.org/en/latest/topics/deploy.html#topics-deploy), but I do need to learn chron so there's that answer. 
-
-
-*This is problematic if you don't want to get banned and don't want to use a proxy service, so "near real-time" is used somewhat liberally. 
