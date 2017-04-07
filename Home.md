@@ -1,11 +1,11 @@
 # Overview
 
-This is a simple project aimed at implementing an automated webscraper using Python and Linux. The problem I wanted to solve was scraping near real-time inventory of product and sending alerts when new product was added. After searching around it seemed that this could be done relatively simple in Python and after a simple test script I started down the rabbit hole....
+This is a simple project aimed at implementing an automated webscraper using Python and Linux. The problem I wanted to solve was scraping "near real-time"* web inventory of product and sending alerts when new product was added. After searching around it seemed that this could be accomplished relatively quickly in Python and after a simple test script I started down the rabbit hole....
 
 The main parts of the problem are:
 
 1. Define a set of "interesting" web scraping spiders to harvest site inventory and store locally
-2. Compare datasets between scrapes
+2. Compare datasets between scrapes and determine results
 3. Use an alert mechanism to publish new, compared data
 4. Setup on a dedicated linux box
 5. Run spiders periodically
@@ -30,6 +30,16 @@ I originally thought using email could be fun, but then I wanted an easy way to 
 * get your app token and don't be stupid (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
 
 and that's about it. The method slackTools.postMessage is fairly simple and provided a convenient test fixture. 
+
+One caveat that I found: their API didn't seem to like multiple instances of a SlackClient, where the destructions of one client would cause a WebSocketConnectionClosedException to be thrown. My workaround, for a slack bot receiver that I want to run for a long period of time, was:
+
+			except WebSocketConnectionClosedException:
+				exc_type, exc_value, exc_tb = sys.exc_info()
+				print 'Caught ' + str( traceback.format_exception( exc_type, exc_value, exc_tb ) )
+				#try to re-connect
+				sc.rtm_connect() 
+
+
 
 ## RaspberryPi
 
@@ -61,3 +71,6 @@ sudo pip install pyasn1-modules --upgrade
 WIP. I've never worked with chron before and I need fairly irregular scheduling....
 
 It could be possible to use [Scrapyd](https://doc.scrapy.org/en/latest/topics/deploy.html#topics-deploy), but I do need to learn chron so there's that answer. 
+
+
+*This is problematic if you don't want to get banned and don't want to use a proxy service, so "near real-time" is used somewhat liberally. 
