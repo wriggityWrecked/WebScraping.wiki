@@ -76,3 +76,15 @@ Here's a link to the exact kit purchased: [Amazon](https://www.amazon.com/CanaKi
 WIP. I've never worked with chron before and I need fairly irregular scheduling....
 
 It could be possible to use [Scrapyd](https://doc.scrapy.org/en/latest/topics/deploy.html#topics-deploy), but I do need to learn chron so there's that answer. 
+
+## On Being Pythonic
+
+I'll try to comment here about interesting pieces and link to code. 
+
+Resources: 
+ - https://google.github.io/styleguide/pyguide.html
+ - https://www.pylint.org/
+ - https://pypi.python.org/pypi/autopep8/
+
+ pip install pylint
+ pip install --upgrade autopep8
