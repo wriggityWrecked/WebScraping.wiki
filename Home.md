@@ -85,6 +85,8 @@ Resources:
  - https://google.github.io/styleguide/pyguide.html
  - https://www.pylint.org/
  - https://pypi.python.org/pypi/autopep8/
+ - http://python-guide-pt-br.readthedocs.io/en/latest/writing/structure/
+
 ```bash
  pip install pylint
  pip install --upgrade autopep8
