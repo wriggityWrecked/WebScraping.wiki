@@ -71,6 +71,8 @@ sudo pip install pyasn1-modules --upgrade
 ```
 Here's a link to the exact kit purchased: [Amazon](https://www.amazon.com/CanaKit-Raspberry-Complete-Starter-Kit/dp/B01C6Q2GSY)
 
+One fun bug (when running periodically below) is to make sure the timezone is what you expect: use tzselect (https://www.raspberrypi.org/forums/viewtopic.php?t=4977&f=5). 
+
 ## Running Periodically
 
 On first thought either chron or the python event scheduler seem like good choices, but both have drawbacks for my purposes. Given the need to circumvent bans and to not appear periodic, I decided to write my own scheduler because
