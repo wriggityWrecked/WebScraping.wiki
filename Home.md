@@ -71,15 +71,19 @@ sudo pip install pyasn1-modules --upgrade
 ```
 Here's a link to the exact kit purchased: [Amazon](https://www.amazon.com/CanaKit-Raspberry-Complete-Starter-Kit/dp/B01C6Q2GSY)
 
-## Chron jobs?
+## Running Periodically
 
-WIP. I've never worked with chron before and I need fairly irregular scheduling....
+On first thought either chron or the python event scheduler seem like good choices, but both have drawbacks for my purposes. Given the need to circumvent bans and to not appear periodic, I decided to write my own scheduler because
 
-It could be possible to use [Scrapyd](https://doc.scrapy.org/en/latest/topics/deploy.html#topics-deploy), but I do need to learn chron so there's that answer. 
+ - for each scraper I can define a schedule dictionary for 'operating' and 'peak' hours
+ - rather than running via chron, I can share information between threads easily if running in python
+ - python's event scheduler won't take jobs after run is called! This was weird coming from Java and using Executors. 
+
+So the meat of the implementation is done in schedule.py (which is basically a dictionary utility wrapper, should probably be a class) and scheduler.py (which is kind of a hack at the moment). One of the major downsides using the Twisted Reactor is that, aside from not being able to restart the reactor, once run is called it will not execute and crawlers submitted post run (again really annoying like the python event scheduler). The current workaround is to run each scraper as a separate process from the scheduler, where the goal is to now learn about python's multiprocessing queue's to share information....
 
 ## On Being Pythonic
 
-I'll try to comment here about interesting pieces and link to code. 
+My code style is currently atrocious, so using auto-pep religiously. Pylint is very handy, but also very annoying at times. 
 
 Resources: 
  - https://google.github.io/styleguide/pyguide.html
