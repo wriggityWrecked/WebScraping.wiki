@@ -9,7 +9,7 @@ The main parts of the problem are:
 3. Use an alert mechanism to publish new, compared data
 4. Setup on a dedicated linux box
 5. Run spiders periodically
-6. (For fun) Learn a bit more about Python, its concurrency, and proper style (https://google.github.io/styleguide/pyguide.html) with the exception that I sometimes comment code a lot. 
+6. (For fun) Learn a bit more about Python, its concurrency, and proper style (https://www.python.org/dev/peps/pep-0008/, https://google.github.io/styleguide/pyguide.html) with the exception that I sometimes comment code a lot. 
 
 ## Scrapy and Spiders
 
