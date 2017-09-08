@@ -20,7 +20,7 @@ Since many of the same routines are used by the scrapers calling the spiders, as
 While following Scrapy's best recommended practices, this was an interesting read: https://www.scrapehero.com/how-to-prevent-getting-blacklisted-while-scraping/
 
 ## Data handling
-The compareInventories modules contains many custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and maps are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
+The compare_tools modules contains a few custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and dictionaries (hash maps) are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
 
 ## Slack and bots
 I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels (e.g. a particular scraper could be very spammy given scheduling routines, etc). After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. I was surprised at how easy it was to go through their process, which is:
@@ -32,7 +32,11 @@ I originally thought using email could be fun, but then I wanted an easy way to 
 
 and that's about it. The method slackTools.postMessage is fairly simple and provided a convenient test fixture. 
 
-One caveat that I found: their API didn't seem to like multiple instances of a SlackClient, where the destructions of one client would cause a WebSocketConnectionClosedException to be thrown. My workaround, for a slack bot receiver that I want to run for a long period of time, was:
+One caveat that I found: their API didn't seem to like multiple instances of a SlackClient, where in this case the destruction of a client would cause a WebSocketConnectionClosedException to be thrown. My workaround, for a slack bot receiver that I want to run for a long period of time, was:
+
+while True:
+
+        sc = SlackClient( slackToken )
 
 	try:
 		...
@@ -43,7 +47,7 @@ One caveat that I found: their API didn't seem to like multiple instances of a S
 		#try to re-connect
 		sc.rtm_connect() 
 
-
+The receiver needs some work though: the eventual goal is to run a python Slack module that is centralized for multiple scrapers, where scrapers are started in separate threads and post their messages to a Queue. This queue would then be drained by the slackbot process. This approach would be nice because a scraper would be manually started by a user via slack commands in a channel, instead of relying on scheduled threads in a single process (we can't restart the TwistedReactor so separate processes are needed, see Running Periodically).  
 
 ## RaspberryPi
 
@@ -75,17 +79,19 @@ One fun bug (when running periodically below) is to make sure the timezone is wh
 
 ## Running Periodically
 
-On first thought either chron or the python event scheduler seem like good choices, but both have drawbacks for my purposes. Given the need to circumvent bans and to not appear periodic, I decided to write my own scheduler because
+On first thought either chron or the python event scheduler seem like good choices, but both have drawbacks for my purposes. Given the need to circumvent bans and to not appear periodic and being unable to find a similar solution via Google, StackOverflow, etc, I decided to write my own* (https://xkcd.com/927/) scheduler because
 
  - for each scraper I can define a schedule dictionary for 'operating' and 'peak' hours
  - rather than running via chron, I can share information between threads easily if running in python
- - python's event scheduler won't take jobs after run is called! This was weird coming from Java and using Executors. 
+ - python's event scheduler won't take jobs after run is called! This was weird coming from Java and using Thread Pools / ScheduledExecutors. 
 
 So the meat of the implementation is done in schedule.py (which is basically a dictionary utility wrapper, should probably be a class) and scheduler.py (which is kind of a hack at the moment). One of the major downsides using the Twisted Reactor is that, aside from not being able to restart the reactor, once run is called it will not execute and crawlers submitted post run (again really annoying like the python event scheduler). The current workaround is to run each scraper as a separate process from the scheduler, where the goal is to now learn about python's multiprocessing queue's to share information....
 
+*I really don't want to be that guy that writes everything himself and would rather use existing libraries when possible, instead of reinventing the wheel. 
+
 ## On Being Pythonic
 
-My code style is currently atrocious, so using auto-pep religiously. Pylint is very handy, but also very annoying at times. 
+My code style is currently atrocious, so I'm currently using autopep8 religiously. Pylint is very handy, but can be very annoying at times. 
 
 Resources: 
  - https://google.github.io/styleguide/pyguide.html
