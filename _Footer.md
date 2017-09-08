@@ -1,1 +1,0 @@
-*This is problematic if you don't want to get banned and don't want to use a proxy service, so "near real-time" is used somewhat liberally.
