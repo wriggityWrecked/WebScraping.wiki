@@ -47,7 +47,7 @@ while True:
 		#try to re-connect
 		sc.rtm_connect() 
 
-The receiver needs some work though: the eventual goal is to run a python Slack module that is centralized for multiple scrapers, where scrapers are started in separate threads and post their messages to a Queue. This queue would then be drained by the slackbot process. This approach would be nice because a scraper would be manually started by a user via slack commands in a channel, instead of relying on scheduled threads in a single process (we can't restart the TwistedReactor so separate processes are needed, see Running Periodically).  
+The receiver needs some work though: the eventual goal is to run a python Slack module that is centralized for multiple scrapers, where scrapers are started in separate threads and post their messages to a Queue. This queue would then be drained by the slackbot process. This approach would be nice because a scraper would be manually started by a user via slack commands in a channel, instead of relying on scheduled threads in a single process (we can't restart the TwistedReactor so separate processes are needed, see [Running Periodically](https://github.com/wriggityWrecked/WebScraping/wiki#running-periodically)).  
 
 ## RaspberryPi
 
