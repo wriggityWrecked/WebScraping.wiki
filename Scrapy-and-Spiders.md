@@ -8,3 +8,7 @@ While following Scrapy's best recommended practices, this was an interesting rea
 
 ## Data handling
 The compare_tools modules contains a few custom comparison methods to use with the scraped + saved JSON data. Care is taken to avoid unnecessary checking and dictionaries (hash maps) are used whenever possible. Once compared the results (new added data + old removed data) are persisted as a timestamped JSON file. 
+
+##Design 
+
+todo
