@@ -14,6 +14,9 @@ Resources:
  pip install --upgrade autopep8
 ```
 
-## Classes
+## Things Learned
 
 - default parameters are not only handy for functions, but for overloaded constructor use
+- argparse is super useful for those handy command line options
+- urllib2 is not as nice as urllib, e.g., one can't examine html if a bad response code (e.g. 404) is received
+- pickling data is handy for storage and queues
