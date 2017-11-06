@@ -1,7 +1,7 @@
 
 ## On Being Pythonic
 
-My code style is currently atrocious, so I'm currently using autopep8 religiously. Pylint is very handy, but can be very annoying at times. 
+My code style is atrocious (from working in mainly Java/C++), so I'm currently using autopep8 religiously. Pylint is very handy, but can be very annoying at times. 
 
 Resources: 
  - https://google.github.io/styleguide/pyguide.html
@@ -13,3 +13,7 @@ Resources:
  pip install pylint
  pip install --upgrade autopep8
 ```
+
+## Classes
+
+- default parameters are not only handy for functions, but for overloaded constructor use
