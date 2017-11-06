@@ -5,7 +5,7 @@ I originally thought using email could be fun, but then I wanted an easy way to 
 * login to slack / create account, usual new user setup
 * create a slack team
 * create a slack app (bot -  https://api.slack.com/slack-apps) specific to this team
-* get your app token and protect it (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
+* setup your app token and protect it (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
 * read the docs: http://slackapi.github.io/python-slackclient/
 
 and that's about it. The method slackTools.postMessage is fairly simple and provided a convenient test fixture. 
