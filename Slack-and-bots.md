@@ -2,10 +2,10 @@
 
 I originally thought using email could be fun, but then I wanted an easy way to mute scrapers with various levels (e.g. a particular scraper could be very spammy given scheduling routines, etc). After searching it seemed that [Slack](https://github.com/slackapi/python-slackclient) was one of the best platforms given the ability to mute separate channels, limiting exposure to a TEAM (specific people) and both desktop + mobile notifications. I was surprised at how easy it was to go through their process, which is:
 
-* login to slack / create account, usual setup (duh)
+* login to slack / create account, usual new user setup
 * create a slack team
 * create a slack app (bot -  https://api.slack.com/slack-apps) specific to this team
-* get your app token and don't be stupid (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
+* get your app token and protect it (http://slackapi.github.io/python-slackclient/auth.html#handling-tokens)
 * read the docs: http://slackapi.github.io/python-slackclient/
 
 and that's about it. The method slackTools.postMessage is fairly simple and provided a convenient test fixture. 
